@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problems - CodeForge</title>
+    <style>
+        
+    /* .montserrat-body{
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 100 900;
+        font-style: normal;
+    }
+    .montserrat-navbar{
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 100 900;
+        font-style: normal;
+    } */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Bitcount Prop Single", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 100 900;
+  font-style: normal;
+  font-variation-settings:
+    "slnt" 0,
+    "CRSV" 0.5,
+    "ELSH" 0,
+    "ELXP" 0;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link.active, .nav-link:hover {
+            color: #00f5ff;
+        }
+
+        .main-container {
+            margin-top: 70px;
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            width: 320px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            overflow-y: auto;
+            position: fixed;
+            height: calc(100vh - 70px);
+        }
+
+        .content {
+            flex: 1;
+            margin-left: 320px;
+            padding: 2rem;
+            max-width: calc(100% - 320px);
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00f5ff;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1rem 1rem 1rem 3rem;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #00f5ff;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #00f5ff;
+            font-size: 1.2rem;
+        }
+
+        .filters {
+            margin-bottom: 2rem;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #00f5ff;
+            margin-bottom: 0.8rem;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-tag {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tag:hover, .filter-tag.active {
+            background: rgba(0, 245, 255, 0.2);
+            border-color: #00f5ff;
+            color: #00f5ff;
+        }
+
+        .difficulty-easy { border-left: 4px solid #00ff88; }
+        .difficulty-medium { border-left: 4px solid #ffa500; }
+        .difficulty-hard { border-left: 4px solid #ff4757; }
+
+        .ai-assistant {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-assistant::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .ai-title {
+            font-weight: 600;
+            color: #00f5ff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-suggestion {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .problems-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .problems-header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 0.3rem;
+        }
+
+        .view-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn.active {
+            background: rgba(0, 245, 255, 0.3);
+            color: #00f5ff;
+        }
+
+        .sort-dropdown {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            color: #ffffff;
+            outline: none;
+            cursor: pointer;
+            /* .sort-dropdown {
+            background: #222;
+            color: #fff;
+            border: 1px solid #00f5ff;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+        }    */
+        }
+
+        option{
+            color: black;
+            
+        }
+
+        .problems-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .problem-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .problem-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .problem-status {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .status-solved { background: #00ff88; }
+        .status-attempted { background: #ffa500; }
+        .status-unsolved { background: rgba(255, 255, 255, 0.3); }
+
+        .problem-info {
+            flex: 1;
+        }
+
+        .problem-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #ffffff;
+        }
+
+        .problem-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .problem-tag {
+            background: rgba(0, 245, 255, 0.2);
+            color: #00f5ff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 245, 255, 0.3);
+        }
+
+        .problem-difficulty {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+
+        .difficulty-easy { 
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .difficulty-medium { 
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffa500;
+            border: 1px solid rgba(255, 165, 0, 0.3);
+        }
+
+        .difficulty-hard { 
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            border: 1px solid rgba(255, 71, 87, 0.3);
+        }
+
+        .problem-stats {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .problem-actions {
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .problem-item:hover .problem-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-solve {
+            background: rgba(0, 245, 255, 0.2);
+            color: #00f5ff;
+        }
+
+        .btn-collaborate {
+            background: rgba(255, 0, 255, 0.2);
+            color: #ff00ff;
+        }
+
+        .btn-bookmark {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-actions {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .fab-primary {
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            color: white;
+        }
+
+        .fab-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            backdrop-filter: blur(20px);
+        }
+
+        .fab:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .problem-card:hover::before {
+            left: 100%;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 245, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 1200px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .content {
+                margin-left: 0;
+                max-width: 100%;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-bar {
+                gap: 1rem;
+            }
+
+            .stat-item {
+                min-width: 100px;
+                padding: 0.8rem 1rem;
+            }
+
+            .problems-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .problem-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .problem-stats {
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .floating-actions {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        .hidden { display: none; }
+
+        /* Custom Scrollbar */
+        .problems-list::-webkit-scrollbar, .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .problems-list::-webkit-scrollbar-track, .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .problems-list::-webkit-scrollbar-thumb, .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(0, 245, 255, 0.5);
+            border-radius: 3px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">CodeForge</div>
+            <div class="nav-links">
+                <a href="./frontPage.html" class="nav-link">Home</a>
+                <a href="./problmes.html" class="nav-link active">Problems</a>
+                <a href="./contests.html" class="nav-link">Contests</a>
+                <a href="#" class="nav-link">Learn</a>
+                <a href="#" class="nav-link">Community</a>
+                <a href="#" class="nav-link">AI Mentor</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search problems..." id="searchInput">
+            </div>
+
+            <div class="ai-assistant">
+                <div class="ai-title">
+                   <i class="fa-solid fa-robot"></i> AI Recommendations
+                </div>
+                <div class="ai-suggestion">
+                    Based on your progress, try "Two Sum" next. It covers hash maps and will help with your upcoming Amazon interview prep.
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <div class="filter-title">Difficulty</div>
+                    <div class="filter-options">
+                        <button style="color: white;" onclick="filterByDiff('all')" class="filter-tag difficulty-filter" data-difficulty="all">All</button>
+                        <button style="color: white;" onclick="filterByDiff('easy')" class="filter-tag difficulty-filter" data-difficulty="easy">Easy</button>
+                        <button style="color: white;" onclick="filterByDiff('medium')" class="filter-tag difficulty-filter" data-difficulty="medium">Medium</button>
+                        <button style="color: white;" onclick="filterByDiff('hard')" class="filter-tag difficulty-filter" data-difficulty="hard">Hard</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Topics</div>
+                    <div class="filter-options">
+                        <button onclick="filterByTopics('all')"  style="color: white;" class="filter-tag topic-filter" data-topic="all">All</button>
+                        <button style="color: white;"  onclick="filterByTopics('arrays')" class="filter-tag topic-filter" data-topic="arrays">Arrays</button>
+                        <button onclick="filterByTopics('strings')" style="color: white;" class="filter-tag topic-filter" data-topic="strings">Strings</button>
+                        <button onclick="filterByTopics('trees')" style="color: white;" class="filter-tag topic-filter" data-topic="trees">Trees</button>
+                        <button onclick="filterByTopics('graphs')" style="color: white;" class="filter-tag topic-filter" data-topic="graphs">Graphs</button>
+                        <button onclick="filterByTopics('dp')" style="color: white;" class="filter-tag topic-filter" data-topic="dp">Dynamic Programming</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Companies</div>
+                    <div class="filter-options">
+                        <div class="filter-tag company-filter" data-company="all">All</div>
+                        <div class="filter-tag company-filter" data-company="google">Google</div>
+                        <div class="filter-tag company-filter" data-company="amazon">Amazon</div>
+                        <div class="filter-tag company-filter" data-company="microsoft">Microsoft</div>
+                        <div class="filter-tag company-filter" data-company="apple">Apple</div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Status</div>
+                    <div class="filter-options">
+                        <button style="color: white;" onclick="filterSolve('all')" class="filter-tag status-filter" data-status="all">All</button>
+                        <button style="color: white;" onclick="filterSolve('solved')" class="filter-tag status-filter" data-status="solved">Solved</button>
+                        <button style="color: white;" onclick="filterSolve('attempted')" class="filter-tag status-filter" data-status="attempted">Attempted</button>
+                        <button style="color: white;" onclick="filterSolve('unsolved')" class="filter-tag status-filter" data-status="unsolved">Todo</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="page-header">
+                <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                <h1 class="page-title">Problems</h1>
+                <p class="page-subtitle">Master coding interviews with our curated collection of problems</p>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number">1,247</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Solved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">43</div>
+                    <div class="stat-label">Attempted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">89%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Streak</div>
+                </div>
+            </div>
+
+            <div class="problems-container">
+                <div class="problems-header">
+                    <div class="view-toggle">
+                        <button class="view-btn active" onclick="switchView('list')"><i class="fa-solid fa-list"></i> List</button>
+                        <button class="view-btn" onclick="switchView('grid')"><i class="fa-solid fa-grip"></i> Grid</button>
+                    </div>
+                    <select class="sort-dropdown" id="sortSelect" onchange="sort(this.value)">
+                        <option value="default">Sort by: Default</option>
+                        <option value="difficulty">Sort by: Difficulty</option>
+                        <option value="acceptance">Sort by: Acceptance Rate</option>
+                        <option value="frequency">Sort by: Frequency</option>
+                        <option value="recent">Sort by: Unsolved</option>
+                    </select>
+                </div>
+
+                <div class="problems-list" id="problemsList">
+                    <!-- List View Problems -->
+                    <div onclick="redirect('two-sum')" class="problem-item" data-difficulty="easy" data-topics="arrays" data-companies="google,amazon" data-status="solved">
+                        <div class="problem-status status-solved"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">1. Two Sum</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">Arrays</span>
+                                <span class="problem-tag">Hash Table</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-easy">Easy</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 2.1M</span>
+                            <span><i class="fa-solid fa-check"></i> 89%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div onclick="redirect('add-two-numbers')" class="problem-item" data-difficulty="medium" data-topics="linked-list" data-companies="microsoft,apple" data-status="attempted">
+                        <div class="problem-status status-attempted"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">2. Add Two Numbers</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">Linked List</span>
+                                <span class="problem-tag">Math</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-medium">Medium</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 1.8M</span>
+                            <span><i class="fa-solid fa-check"></i> 76%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div onclick="redirect('longest-substring-without-repeating-characters')" class="problem-item" data-difficulty="medium" data-topics="strings" data-companies="amazon,google" data-status="unsolved">
+                        <div class="problem-status status-unsolved"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">3. Longest Substring Without Repeating Characters</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">String</span>
+                                <span class="problem-tag">Sliding Window</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-medium">Medium</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 1.9M</span>
+                            <span><i class="fa-solid fa-check"></i> 67%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div onclick="redirect('median-of-two-sorted-arrays')" class="problem-item" data-difficulty="hard" data-topics="arrays" data-companies="google,microsoft" data-status="unsolved">
+                        <div class="problem-status status-unsolved"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">4. Median of Two Sorted Arrays</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">Arrays</span>
+                                <span class="problem-tag">Binary Search</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-hard">Hard</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 892K</span>
+                            <span><i class="fa-solid fa-check"></i> 45%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div onclick="redirect('longest-palindromic-substring')" class="problem-item" data-difficulty="medium" data-topics="dp" data-companies="amazon,apple" data-status="solved">
+                        <div class="problem-status status-solved"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">5. Longest Palindromic Substring</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">String</span>
+                                <span class="problem-tag">Dynamic Programming</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-medium">Medium</div>
+                       <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 992K</span>
+                            <span><i class="fa-solid fa-check"></i> 55%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div onclick="redirect('maximum-depth-of-binary-tree')" class="problem-item" data-difficulty="hard" data-topics="trees" data-companies="google,microsoft" data-status="attempted">
+                        <div class="problem-status status-attempted"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">6. Binary Tree Maximum Path Sum</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">Tree</span>
+                                <span class="problem-tag">DFS</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-hard">Hard</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 1.2M</span>
+                            <span><i class="fa-solid fa-check"></i> 48%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>  
+                    
+                    <div onclick="redirect('fizz-buzz')" class="problem-item" data-difficulty="easy" data-topics="graphs" data-companies="amazon,apple" data-status="unsolved">
+                        <div class="problem-status status-unsolved"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">7. Fizz Buzz</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">Math</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-easy">Easy</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 1.5M</span>
+                            <span><i class="fa-solid fa-check"></i> 70%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div onclick="redirect('number-of-islands')" class="problem-item" data-difficulty="medium" data-topics="graphs" data-companies="google,microsoft" data-status="solved">
+                        <div class="problem-status status-solved"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">8. Number of Islands</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">Graph</span>
+                                <span class="problem-tag">BFS</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-medium">Medium</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 1.1M</span>
+                            <span><i class="fa-solid fa-check"></i> 60%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div onclick="redirect('word-ladder')" class="problem-item" data-difficulty="hard" data-topics="dp" data-companies="amazon,google" data-status="unsolved">
+                        <div class="problem-status status-unsolved"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">9. Word Ladder</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">Graph</span>
+                                <span class="problem-tag">BFS</span>
+                                <span class="problem-tag">Dynamic Programming</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-hard">Hard</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 732K</span>
+                            <span><i class="fa-solid fa-check"></i> 42%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div onclick="redirect('validate-binary-search-tree')" class="problem-item" data-difficulty="medium" data-topics="trees" data-companies="microsoft,apple" data-status="attempted">
+                        <div class="problem-status status-attempted"></div>
+                        <div class="problem-info">
+                            <div class="problem-title">10. Validate Binary Search Tree</div>
+                            <div class="problem-tags">
+                                <span class="problem-tag">Tree</span>
+                                <span class="problem-tag">DFS</span>
+                            </div>
+                        </div>
+                        <div class="problem-difficulty difficulty-medium">Medium</div>
+                        <div class="problem-stats">
+                            <span><i class="fa-solid fa-users"></i> 1.3M</span>
+                            <span><i class="fa-solid fa-check"></i> 58%</span>
+                        </div>
+                        <div class="problem-actions">
+                            <button class="action-btn btn-solve" title="Solve"><i class="fa-solid fa-laptop"></i></button>
+                            <button class="action-btn btn-collaborate" title="Collaborate"><i class="fa-solid fa-users"></i></button>
+                            <button class="action-btn btn-bookmark" title="Bookmark"><i class="fa-solid fa-bookmark"></i></button>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+<script>
+
+    function redirect(props){
+        window.location.href = `https://leetcode.com/problems/${props}/`;
+    }
+
+    let selectedDiff = 'all';
+    let selectedTopic = 'all';
+    let isSolved = 'all';
+
+    function filterByDiff(difficulty) {
+        selectedDiff = difficulty;
+    // Remove active class from all difficulty buttons
+    document.querySelectorAll('.difficulty-filter').forEach(btn => btn.classList.remove('active'));
+    // Add active class to the clicked button
+    document.querySelector('.difficulty-filter[data-difficulty="' + difficulty + '"]').classList.add('active');
+    filterProblems();
+
+    // Show/hide problems based on difficulty
+    // document.querySelectorAll('.problem-item').forEach(item => {
+    //     if (difficulty === 'all' || item.getAttribute('data-difficulty') === difficulty) {
+    //         item.style.display = '';
+    //     } else {
+    //         item.style.display = 'none';
+    //     }
+    // });
+}
+
+function filterSolve(status){
+    isSolved = status;
+    document.querySelectorAll('.status-filter').forEach(btn => btn.classList.remove('active'));
+    document.querySelector('.status-filter[data-status="' + status + '"]').classList.add('active');
+    filterProblems();
+}
+
+function filterByTopics(topic){
+    selectedTopic = topic;
+    document.querySelectorAll('.topic-filter').forEach(btn => btn.classList.remove('active'));
+    document.querySelector('.topic-filter[data-topic="' + topic + '"]').classList.add('active');
+    filterProblems();
+    // document.querySelectorAll('.problem-item').forEach(item => {
+    //     if (topic === 'all' || item.getAttribute('data-topics').includes(topic)) {
+    //         item.style.display = '';
+    //     } else {
+    //         item.style.display = 'none';
+    //     }
+    // });
+}
+
+const items = Array.from(problemsList.querySelectorAll('.problem-item'));
+let sortedItems = items;
+
+function sort(value) {
+    const problemsList = document.getElementById('problemsList');
+
+    if (value === 'difficulty') {
+        // Easy < Medium < Hard
+        const diffOrder = { easy: 1, medium: 2, hard: 3 };
+        sortedItems = items.sort((a, b) => {
+            return diffOrder[a.getAttribute('data-difficulty')] - diffOrder[b.getAttribute('data-difficulty')];
+        });
+    } else if (value === 'acceptance') {
+        // Sort by acceptance rate (extract percentage from stats)
+        sortedItems = items.sort((a, b) => {
+            const aRate = parseInt(a.querySelector('.problem-stats span:nth-child(2)').textContent.replace(/\D/g, ''));
+            const bRate = parseInt(b.querySelector('.problem-stats span:nth-child(2)').textContent.replace(/\D/g, ''));
+            return bRate - aRate; // Descending
+        });
+    } else if (value === 'frequency') {
+        // Sort by number of users (extract from stats)
+        sortedItems = items.sort((a, b) => {
+            const aFreq = parseInt(a.querySelector('.problem-stats span:nth-child(1)').textContent.replace(/\D/g, ''));
+            const bFreq = parseInt(b.querySelector('.problem-stats span:nth-child(1)').textContent.replace(/\D/g, ''));
+            return bFreq - aFreq; // Descending
+        });
+    } else if (value === 'recent') {
+        // Show unsolved first
+        const solveStatus = { unsolved: 1, attempted: 2, solved: 3 };
+        sortedItems = items.sort((a, b) => {
+            // return (a.getAttribute('data-status') === 'unsolved' ? -1 : 1) - (b.getAttribute('data-status') === 'unsolved' ? -1 : 1);
+            return solveStatus[a.getAttribute('data-status')] - solveStatus[b.getAttribute('data-status')];
+        });
+    } else if (value === 'default') {
+        // Default order (as in HTML)
+        sortedItems = items;
+        return sortedItems;
+    }
+    // Re-append sorted items
+    sortedItems.forEach(item => problemsList.appendChild(item));
+}
+
+function filterProblems(){
+    document.querySelectorAll('.problem-item').forEach(item => {
+        const itemDifficulty = item.getAttribute('data-difficulty');
+        const itemTopics = item.getAttribute('data-topics');
+        const itemStatus = item.getAttribute('data-status');
+        const matchDiff = (selectedDiff === 'all' || itemDifficulty === selectedDiff);
+        const matchTopic = (selectedTopic === 'all' || itemTopics.includes(selectedTopic));
+        const matchStatus = (isSolved === 'all' || itemStatus === isSolved);
+        if(matchDiff && matchTopic && matchStatus){
+            item.style.display = '';
+        }else{
+            item.style.display = 'none';
+        }
+    });
+}
+</script>
